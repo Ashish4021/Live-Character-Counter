@@ -1,154 +1,143 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* Universal Reset */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Body */
+
 body {
     font-family: 'Poppins', sans-serif;
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: linear-gradient(135deg, #667eea, #764ba2);
     padding: 20px;
 }
 
-/* Main Container */
-.container {
-    width: 100%;
-    max-width: 550px;
-    background: #ffffff;
-    padding: 40px;
-    border-radius: 22px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-}
 
-/* Heading */
-h1 {
-    color: #252747;
+#container {
+    width: 100%;
+    max-width: 450px;
+
+    padding: 45px 35px;
     text-align: center;
-    font-size: 28px;
+
+    background: #ffffff;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.3s ease;
+}
+
+#container:hover {
+    transform: translateY(-5px);
+}
+
+
+h1 {
+    font-size: 27px;
     font-weight: 700;
-    margin-bottom: 25px;
+    color: #252b48;
+
+    margin-bottom: 15px;
 }
 
-/* Textarea */
-#message {
-    width: 100%;
-    height: 180px;
-    padding: 18px;
-    font-family: inherit;
+
+#text {
     font-size: 15px;
-    color: #333;
-    background: #f8f9ff;
-    border: 2px solid #e5e7f0;
-    border-radius: 14px;
-    outline: none;
-    resize: vertical;
-    transition: all 0.3s ease;
-}
+    font-weight: 500;
+    color: #777d91;
 
-#message::placeholder {
-    color: #a0a4b8;
-}
-
-#message:focus {
-    border-color: #667eea;
-    background: #fff;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
-}
-
-/* Counter Section */
-.counter {
-    margin-top: 22px;
-}
-
-/* Character Text */
-.counter p {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 5px;
-    color: #555;
-    font-size: 14px;
-    font-weight: 600;
     margin-bottom: 12px;
 }
 
-/* Character Count */
-#count {
-    color: #667eea;
-    font-weight: 700;
-    transition: color 0.3s ease;
-}
 
-/* Warning Color */
-#count.warning {
-    color: #e53935;
-}
+#input-group {
+    display: flex;
+    align-items: center;
 
-/* Progress Bar */
-#progress {
     width: 100%;
-    height: 12px;
-    border: none;
-    border-radius: 20px;
-    overflow: hidden;
-    appearance: none;
-}
+    height: 58px;
 
-/* Progress Background */
-#progress::-webkit-progress-bar {
-    background: #e9ecf5;
-    border-radius: 20px;
-}
-
-/* Progress Value */
-#progress::-webkit-progress-value {
-    background: linear-gradient(90deg, #667eea, #764ba2);
-    border-radius: 20px;
-    transition: width 0.3s ease;
-}
-
-#progress::-moz-progress-bar {
-    background: linear-gradient(90deg, #667eea, #764ba2);
-    border-radius: 20px;
-}
-
-/* Information Message */
-.info {
-    margin-top: 22px;
-    padding: 14px;
-    background: #f0f2ff;
-    color: #667eea;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 500;
+    background: #f8f9fc;
+    border: 2px solid #e2e5ef;
     border-radius: 12px;
+
+    overflow: hidden;
     transition: all 0.3s ease;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    .container {
-        padding: 25px 20px;
+
+#input-group:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    background: #ffffff;
+}
+
+
+#password {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0 15px;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: #252b48;
+
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+#password::placeholder {
+    color: #a0a5b5;
+}
+
+
+#toggleBtn {
+    width: 58px;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    font-size: 23px;
+
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#toggleBtn:hover {
+    background: #eceeff;
+}
+
+#toggleBtn:active {
+    transform: scale(0.92);
+}
+
+
+@media (max-width: 480px) {
+
+    #container {
+        padding: 35px 22px;
     }
 
     h1 {
         font-size: 23px;
     }
 
-    #message {
+    #text {
         font-size: 14px;
-    }
-
-    .info {
-        font-size: 12px;
     }
 }

@@ -7,29 +7,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Live Character Counter</h1>
+    <div id="container">
+        <h1>Password Visibility Toggle</h1>
 
-        <textarea 
-        id="message"
-        rows="8"
-        cols="40"
-        maxlength="200"
-        placeholder="Start typing here..."></textarea>
+                    <p id="text">Enter Your Password</p>
 
-        <div class="counter">
-            <p>
-                Characters : 
-                <span id="count">0</span>/200
-            </p>
- 
-        <progress id="progress" value="0" max="200"></progress>
+        <div id="input-group">
+
+            <input id="password" placeholder="Enter your password">
+            <button type="button" id="toggleBtn" aria-label="Show password">&#128065</button>
         </div>
-
-        <p class="info">
-            You can type up to 200 characters.
-        </p>
-          
     </div>
     
 </body>
