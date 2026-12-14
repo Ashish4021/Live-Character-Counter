@@ -1,36 +1,28 @@
-const display = document.getElementById("display");
-const buttons = document.querySelector(".buttons");
+let textArea = document.getElementById("message");
+let Count = document.getElementById("count");
+let Progress = document.getElementById("progress");
+let element = document.querySelector(".info");
 
-buttons.addEventListener("click", function(event){
-    if(event.target.tagName !== "BUTTON"){
-        return;
-    }
-    const value = event.target.textContent;
+textArea.addEventListener("input", function(){
+        let length = textArea.value.length;
+            Count.textContent = length;
 
-    if(value === "AC"){
-        display.value="";
-    }
+            Progress.value = length;
 
-    else if(value === "DEL"){
-        display.value = display.value.slice(0,-1);
-    }
+            if(length > 180){
+                element.textContent = "You are very close to the character limit!";
+            }else if(length > 150){
+                element.textContent = "Warning! You are reaching the limit.";
+            }else{
+                element.textContent = "You can type up to 200 characters."
+            }
 
-    else if(value === "="){
-        try{
-            display.value = eval(display.value);
-        }catch{
-            display.value = "Error";
-        }
+            if(length > 180){
+                Count.classList.add("warning");
+            }else{
+                Count.classList.remove("warning");
+            }
+});
 
-    }
-    else{
-        if(display.value === "Error"){
-            display.value = "";
-        } 
-
-         display.value += value;
-    }
-    }
-);
 
 
